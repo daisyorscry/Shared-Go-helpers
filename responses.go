@@ -22,7 +22,7 @@ type List struct {
 	Meta Meta  `json:"meta"`
 }
 
-type Error struct {
+type ErrorResponse struct {
 	Error ErrorBody `json:"error"`
 	Meta  Meta      `json:"meta"`
 }
@@ -74,7 +74,7 @@ func WriteList(w http.ResponseWriter, r *http.Request, status int, data []any, p
 
 // WriteError writes error response
 func WriteError(w http.ResponseWriter, r *http.Request, status int, code, message string, details map[string]any) {
-	resp := Error{
+	resp := ErrorResponse{
 		Error: ErrorBody{
 			Code:    code,
 			Message: message,

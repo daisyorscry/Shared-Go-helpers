@@ -42,14 +42,14 @@ Core logging package adalah wrapper di atas `zerolog` yang menyediakan:
 
 ## Features
 
-✅ **Structured JSON logging** - Format standar untuk log aggregation
-✅ **Context injection** - Auto-track requestId, userId, orgId, traceId
-✅ **HTTP middleware** - Auto-log semua HTTP requests
-✅ **Panic recovery** - Auto-recover & log panic sebagai critical error
-✅ **Specialized loggers** - Database, HTTP, MQ, Audit, Service State
-✅ **Critical error flagging** - Tag errors untuk Prometheus alerting
-✅ **Development mode** - Pretty console output untuk development
-✅ **Production ready** - JSON output untuk Loki/Promtail
+**Structured JSON logging** - Format standar untuk log aggregation
+**Context injection** - Auto-track requestId, userId, orgId, traceId
+**HTTP middleware** - Auto-log semua HTTP requests
+**Panic recovery** - Auto-recover & log panic sebagai critical error
+**Specialized loggers** - Database, HTTP, MQ, Audit, Service State
+**Critical error flagging** - Tag errors untuk Prometheus alerting
+**Development mode** - Pretty console output untuk development
+**Production ready** - JSON output untuk Loki/Promtail
 
 ---
 
@@ -720,7 +720,7 @@ receivers:
 
 ### 1. Always Use Context-Aware Logging
 
-✅ **Good:**
+**Good:**
 ```go
 func (h *Handler) GetUser(w http.ResponseWriter, r *http.Request) {
     ctx := r.Context()
@@ -737,7 +737,7 @@ func (h *Handler) GetUser(w http.ResponseWriter, r *http.Request) {
 
 ### 2. Add Relevant Fields
 
-✅ **Good:**
+**Good:**
 ```go
 logger.WithContext(ctx).
     WithField("project_id", projectID).
@@ -761,7 +761,7 @@ logger.Info("Project deleted") // No details
 
 ### 4. Log Errors with Context
 
-✅ **Good:**
+**Good:**
 ```go
 if err != nil {
     logger.WithContext(ctx).
@@ -782,7 +782,7 @@ Only use `Critical()` for errors that need immediate attention:
 
 ### 6. Structured vs String Messages
 
-✅ **Good:**
+**Good:**
 ```go
 logger.WithField("duration_ms", duration).Info("Request completed")
 ```
@@ -1052,11 +1052,11 @@ func getLogLevel() core.LogLevel {
 ## Summary
 
 Core logging package menyediakan:
-- ✅ Structured JSON logging ready untuk Loki/Grafana
-- ✅ Context-aware automatic tracking
-- ✅ HTTP middleware untuk request logging
-- ✅ Critical error flagging untuk alerting
-- ✅ Specialized methods untuk berbagai event types
+- Structured JSON logging ready untuk Loki/Grafana
+- Context-aware automatic tracking
+- HTTP middleware untuk request logging
+- Critical error flagging untuk alerting
+- Specialized methods untuk berbagai event types
 
 **Next steps:**
 1. Setup logger di service kamu

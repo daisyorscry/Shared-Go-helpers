@@ -31,7 +31,7 @@ func TestAppError_WithDetail(t *testing.T) {
 func TestAppError_WithDetails(t *testing.T) {
 	err := NewAppError(http.StatusBadRequest, "BAD_REQUEST", "Invalid request").
 		WithDetails(map[string]any{
-			"field": "name",
+			"field":  "name",
 			"reason": "required",
 		})
 

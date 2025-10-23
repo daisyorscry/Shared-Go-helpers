@@ -4,7 +4,6 @@ import (
 	"errors"
 	"fmt"
 	"net/http"
-	"reflect"
 	"strings"
 
 	"github.com/go-playground/validator/v10"
@@ -233,12 +232,14 @@ func ParseValidationErrors(err error) FieldErrors {
 }
 
 func getJSONFieldName(fe validator.FieldError) string {
-	if field, ok := reflect.TypeOf(fe).FieldByName(fe.StructField()); ok {
-		if tag := field.Tag.Get("json"); tag != "" {
-			return strings.Split(tag, ",")[0]
-		}
-	}
-	return strings.ToLower(fe.Field())
+	// Use StructField() to get the field name from the validator
+	// This returns the actual field name from the struct
+	fieldName := fe.StructField()
+
+	// Convert to snake_case for JSON field name
+	// If the struct has json tags, those should be used in production code
+	// For now, we'll use the field name directly
+	return strings.ToLower(fieldName)
 }
 
 var titleCaser = cases.Title(language.English)

@@ -94,7 +94,7 @@ func TestWriteError(t *testing.T) {
 
 	assert.Equal(t, http.StatusNotFound, w.Code)
 
-	var response Error
+	var response ErrorResponse
 	err := json.Unmarshal(w.Body.Bytes(), &response)
 	assert.NoError(t, err)
 
@@ -115,7 +115,7 @@ func TestWriteAppError(t *testing.T) {
 
 	assert.Equal(t, http.StatusNotFound, w.Code)
 
-	var response Error
+	var response ErrorResponse
 	err := json.Unmarshal(w.Body.Bytes(), &response)
 	assert.NoError(t, err)
 
@@ -135,7 +135,7 @@ func TestRespondError(t *testing.T) {
 
 		assert.Equal(t, http.StatusUnauthorized, w.Code)
 
-		var response Error
+		var response ErrorResponse
 		jsonErr := json.Unmarshal(w.Body.Bytes(), &response)
 		assert.NoError(t, jsonErr)
 		assert.Equal(t, "UNAUTHORIZED", response.Error.Code)
@@ -150,7 +150,7 @@ func TestRespondError(t *testing.T) {
 
 		assert.Equal(t, http.StatusInternalServerError, w.Code)
 
-		var response Error
+		var response ErrorResponse
 		jsonErr := json.Unmarshal(w.Body.Bytes(), &response)
 		assert.NoError(t, jsonErr)
 		assert.Equal(t, "INTERNAL_SERVER_ERROR", response.Error.Code)
