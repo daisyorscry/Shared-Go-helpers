@@ -1,6 +1,8 @@
 package core
 
 import (
+	"bufio"
+	"net"
 	"net/http"
 	"time"
 
@@ -30,6 +32,22 @@ func (rw *responseWriter) Write(b []byte) (int, error) {
 	n, err := rw.ResponseWriter.Write(b)
 	rw.written += int64(n)
 	return n, err
+}
+
+// Hijack implements http.Hijacker interface (required for WebSocket)
+func (rw *responseWriter) Hijack() (net.Conn, *bufio.ReadWriter, error) {
+	hijacker, ok := rw.ResponseWriter.(http.Hijacker)
+	if !ok {
+		return nil, nil, http.ErrNotSupported
+	}
+	return hijacker.Hijack()
+}
+
+// Flush implements http.Flusher interface (required for SSE)
+func (rw *responseWriter) Flush() {
+	if flusher, ok := rw.ResponseWriter.(http.Flusher); ok {
+		flusher.Flush()
+	}
 }
 
 // LoggingMiddleware logs HTTP requests
